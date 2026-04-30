@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mali AutoClip AI</title>
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--soft:#1f2937;--line:#334155;--txt:#f8fafc;--muted:#cbd5e1;--accent:#22c55e;--accent2:#38bdf8}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#020617,#0f172a);color:var(--txt)}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:stretch}
+    .card{background:rgba(17,24,39,.92);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    h1,h2,h3{margin:0 0 12px}
+    h1{font-size:32px}
+    h2{font-size:22px}
+    p{color:var(--muted);line-height:1.6}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+    label{display:block;font-size:14px;color:#e2e8f0;margin-bottom:6px}
+    input,select,textarea{width:100%;background:#0b1220;color:#fff;border:1px solid #334155;border-radius:14px;padding:12px 14px;font-size:15px;outline:none}
+    textarea{min-height:110px;resize:vertical}
+    .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button{border:none;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer}
+    .primary{background:linear-gradient(90deg,var(--accent),#16a34a);color:#04120a}
+    .secondary{background:#0b1220;color:#fff;border:1px solid #334155}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#bae6fd;font-size:13px;margin-right:8px;margin-bottom:8px}
+    .out{background:#08101e;border:1px solid #22304a;border-radius:16px;padding:14px;white-space:pre-wrap;line-height:1.7;min-height:130px}
+    .muted{color:var(--muted);font-size:14px}
+    .templates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:420px;overflow:auto}
+    .tpl{padding:12px;border:1px solid #334155;border-radius:14px;background:#0b1220;cursor:pointer}
+    .tpl:hover{border-color:#38bdf8}
+    .small{font-size:13px;color:#93c5fd}
+    .schedule-item{padding:12px;border:1px solid #334155;border-radius:14px;background:#0b1220;margin-top:10px}
+    .footer{margin-top:24px;font-size:13px;color:#94a3b8}
+    @media (max-width: 900px){.hero,.grid,.row,.row3{grid-template-columns:1fr}.templates{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <section class="card">
+        <div class="pill">MVP พร้อมขาย</div>
+        <div class="pill">AI Script + Caption + Schedule</div>
+        <h1>Mali AutoClip AI</h1>
+        <p></p>
+        <div class="btns">
+          <button class="primary" onclick="scrollToApp()">เริ่มใช้งาน</button>
+          <button class="secondary" onclick="downloadPlan()">ดาวน์โหลดแผนขาย</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>สิ่งที่มีในตัวอย่างนี้</h2>
+        <p>• ฟอร์มกรอกข้อมูลสินค้า<br>• สร้าง Hook / Script / Caption อัตโนมัติ<br>• เลือก Template คลิป 50 แบบ<br>• ตั้งเวลาโพสต์เป็นคิวคอนเทนต์<br>• ส่งออกข้อความไปใช้กับ CapCut / Canva / ทีมงาน</p>
+        <p class="muted"></p>
+      </section>
+    </div>
+
+    <div class="grid" id="app" style="margin-top:20px">
+      <section class="card">
+        <h2>1) กรอกข้อมูลสินค้า</h2>
+        <div class="row">
+          <div>
+            <label>ชื่อสินค้า</label>
+            <input id="productName" value="โปรไบโอติกจอมพลัง" />
+          </div>
+          <div>
+            <label>หมวดสินค้า</label>
+            <select id="productType">
+              <option>สุขภาพ</option>
+              <option>สกินแคร์</option>
+              <option>อาหารเสริม</option>
+              <option>ของใช้ในบ้าน</option>
+              <option>แฟชั่น</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>กลุ่มลูกค้า</label>
+            <input id="audience" value="ผู้หญิงวัยทำงานที่มีปัญหาท้องอืด ขับถ่ายไม่ปกติ" />
+          </div>
+          <div>
+            <label>น้ำเสียงคลิป</label>
+            <select id="tone">
+              <option>รีวิวจริงใจ</option>
+              <option>เร่งด่วน</option>
+              <option>ฮีโร่การ์ตูน</option>
+              <option>ผู้เชี่ยวชาญแนะนำ</option>
+              <option>ตลกไวรัล</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label>จุดขาย / ประโยชน์</label>
+          <textarea id="benefits">ช่วยปรับสมดุลลำไส้ ลดท้องอืด ช่วยขับถ่ายสบายขึ้น ทานง่าย</textarea>
+        </div>
+        <div>
+          <label>ข้อเสนอขาย / โปรโมชัน</label>
+          <input id="offer" value="วันนี้มีโปรพิเศษ กดตะกร้าดูราคาได้เลย" />
+        </div>
+        <div class="btns">
+          <button class="primary" onclick="generateAll()">สร้างคลิปขายอัตโนมัติ</button>
+          <button class="secondary" onclick="fillFromTemplate()">ดึงจาก Template ที่เลือก</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) ผลลัพธ์อัตโนมัติ</h2>
+        <label>Hook เปิดคลิป</label>
+        <div class="out" id="hookOut"></div>
+        <label style="margin-top:12px">สคริปต์คลิป 10–15 วินาที</label>
+        <div class="out" id="scriptOut"></div>
+        <label style="margin-top:12px">Caption พร้อมโพสต์</label>
+        <div class="out" id="captionOut"></div>
+        <div class="btns">
+          <button class="secondary" onclick="copyText('hookOut')">คัดลอก Hook</button>
+          <button class="secondary" onclick="copyText('scriptOut')">คัดลอก Script</button>
+          <button class="secondary" onclick="copyText('captionOut')">คัดลอก Caption</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) Template คลิป 50 แบบ</h2>
+        <div class="templates" id="templateList"></div>
+      </section>
+
+      <section class="card">
+        <h2>4) คิวตั้งเวลาโพสต์</h2>
+        <div class="row3">
+          <div>
+            <label>วันที่</label>
+            <input id="scheduleDate" type="date" />
+          </div>
+          <div>
+            <label>เวลา</label>
+            <input id="scheduleTime" type="time" value="09:00" />
+          </div>
+          <div>
+            <label>ช่องทาง</label>
+            <select id="channel"><option>TikTok</option><option>Facebook Reel</option><option>YouTube Short</option></select>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="primary" onclick="addSchedule()">เพิ่มคิวโพสต์</button>
+          <button class="secondary" onclick="exportQueue()">ส่งออกคิวโพสต์</button>
+        </div>
+        <div id="scheduleList"></div>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>5) โครงสร้างขายจริง</h2>
+      <div class="row3">
+        <div class="tpl"><strong>Basic 199</strong><br><span class="small">Template 20 แบบ + Hook + Caption</span></div>
+        <div class="tpl"><strong>Pro 399</strong><br><span class="small">Template 50 แบบ + Script + Schedule</span></div>
+        <div class="tpl"><strong>VIP 690</strong><br><span class="small">ครบชุด + วิดีโอสอน + กลุ่มลูกค้า</span></div>
+      </div>
+      <p class="footer">สำหรับเวอร์ชันขายจริง แนะนำแยกเป็น 4 โมดูล: Auth, AI Generation, Media Render, Post Scheduler</p>
+    </div>
+  </div>
+
+  <script>
+    const templates = [
+      "อย่าซื้อก่อนดูคลิปนี้", "คนส่วนใหญ่ใช้ผิดมาตลอด", "3 วินาทีรู้เลยว่าตัวนี้ดี", "ใครมีปัญหานี้ต้องดู", "ของดีที่คนยังไม่รู้",
+      "รีวิวหลังใช้ 7 วัน", "รีวิวจริงไม่อวย", "ก่อนใช้-หลังใช้", "รีวิวจากลูกค้าจริง", "รีวิวส่วนผสมเด่น",
+      "ปัญหาท้องอืดแก้ยังไง", "ขับถ่ายไม่ดีต้องดู", "ผิวหมองเพราะอะไร", "ผมร่วงเกิดจากอะไร", "สิวซ้ำเพราะสิ่งนี้",
+      "โปรวันนี้เท่านั้น", "ลดราคาพิเศษ", "ซื้อ 1 แถม 1", "แถมฟรีวันนี้", "ของกำลังฮิตมาก",
+      "กดตะกร้าเลย", "ดูราคาในตะกร้า", "โปรหมดคืนนี้", "ของมีจำกัด", "กดดูรีวิวเพิ่ม",
+      "ฮีโร่เข้าช่วยแก้ปัญหา", "ตัวร้ายกำลังทำลายสุขภาพคุณ", "การ์ตูนสู้กับปัญหา", "สูตรลับที่ช่วยได้", "วิธีง่าย ๆ ที่หลายคนพลาด",
+      "เปรียบเทียบก่อนซื้อ", "เทียบกับแบบเดิม", "ต่างกันยังไง", "แบบไหนคุ้มกว่า", "สิ่งที่ควรรู้ก่อนซื้อ",
+      "เปิดกล่องให้ดู", "แพ็กเกจสวยมาก", "วิธีใช้ใน 10 วินาที", "ใช้ตอนไหนดีที่สุด", "เหมาะกับใครบ้าง",
+      "คำถามที่คนถามบ่อย", "ตอบตรง ๆ ว่าคุ้มไหม", "ข้อดี 3 ข้อ", "ข้อควรระวัง", "ของแท้ดูยังไง",
+      "ทำไมคนสั่งซ้ำ", "รีวิวสั้นแต่ชัด", "เคล็ดลับใช้ให้เห็นผล", "มือใหม่เริ่มยังไง", "คลิปนี้ช่วยตัดสินใจ"
+    ];
+
+    let selectedTemplate = templates[0];
+    const queue = [];
+
+    function scrollToApp(){ document.getElementById('app').scrollIntoView({behavior:'smooth'}); }
+
+    function renderTemplates(){
+      const list = document.getElementById('templateList');
+      list.innerHTML = templates.map((t,i)=>`<div class="tpl" onclick="selectTemplate(${i})"><strong>${i+1}. ${t}</strong><br><span class="small">คลิกเพื่อใช้เป็นแกนคลิป</span></div>`).join('');
+    }
+    function selectTemplate(i){ selectedTemplate = templates[i]; alert('เลือก Template: ' + selectedTemplate); }
+    function fillFromTemplate(){ document.getElementById('offer').value = 'ใช้ Template: ' + selectedTemplate + ' | กดตะกร้าดูรายละเอียดได้เลย'; }
+
+    function generateAll(){
+      const name = document.getElementById('productName').value.trim();
+      const type = document.getElementById('productType').value;
+      const audience = document.getElementById('audience').value.trim();
+      const tone = document.getElementById('tone').value;
+      const benefits = document.getElementById('benefits').value.trim();
+      const offer = document.getElementById('offer').value.trim();
+
+      const hookStyles = {
+        'รีวิวจริงใจ': `รีวิวสั้น ๆ ของ ${name} ที่หลายคนบอกว่าช่วยได้จริง`,
+        'เร่งด่วน': `ถ้าคุณเป็นกลุ่ม ${audience} ต้องดูคลิปนี้ก่อนตัดสินใจ`,
+        'ฮีโร่การ์ตูน': `เมื่อปัญหาสุขภาพบุกมา ${name} พร้อมเข้าช่วยทันที`,
+        'ผู้เชี่ยวชาญแนะนำ': `${type} ตัวนี้มีจุดเด่นที่คนเลือกซื้อซ้ำบ่อยมาก`,
+        'ตลกไวรัล': `ไม่คิดว่า ${name} จะทำให้หลายคนร้องว้าวขนาดนี้`
+      };
+
+      const hook = `${selectedTemplate} — ${hookStyles[tone] || hookStyles['รีวิวจริงใจ']}`;
+      const script = `เปิดคลิป: ${hook}\nปัญหา: กลุ่ม ${audience} มักเจอปัญหานี้อยู่บ่อย ๆ\nทางออก: ${name} เป็น${type}ที่ ${benefits}\nปิดการขาย: ${offer}`;
+      const caption = `${name} #รีวิว${type} #ปักตะกร้า #tiktokshop #affiliatetiktok\nเหมาะกับ: ${audience}\nจุดเด่น: ${benefits}\n${offer}`;
+
+      document.getElementById('hookOut').textContent = hook;
+      document.getElementById('scriptOut').textContent = script;
+      document.getElementById('captionOut').textContent = caption;
+    }
+
+    function copyText(id){
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt).then(()=>alert('คัดลอกแล้ว'));
+    }
+
+    function addSchedule(){
+      const date = document.getElementById('scheduleDate').value;
+      const time = document.getElementById('scheduleTime').value;
+      const channel = document.getElementById('channel').value;
+      const hook = document.getElementById('hookOut').textContent || 'ยังไม่ได้สร้าง Hook';
+      if(!date || !time){ alert('กรุณาเลือกวันที่และเวลา'); return; }
+      queue.push({date,time,channel,hook});
+      renderQueue();
+    }
+
+    function renderQueue(){
+      const list = document.getElementById('scheduleList');
+      list.innerHTML = queue.map((q,idx)=>`<div class="schedule-item"><strong>${q.date} ${q.time}</strong> • ${q.channel}<br><span class="small">${q.hook}</span><br><button class="secondary" style="margin-top:8px" onclick="removeQueue(${idx})">ลบ</button></div>`).join('');
+    }
+
+    function removeQueue(i){ queue.splice(i,1); renderQueue(); }
+    function exportQueue(){
+      const blob = new Blob([JSON.stringify(queue,null,2)], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'mali_autoclip_queue.json'; a.click();
+    }
+    function downloadPlan(){
+      const txt = `Mali AutoClip AI\nคอนเทนต์หลัก\n- รีวิวสินค้า\n- คลิปปัญหา-ทางแก้\n- โปรโมชัน\n- ปักตะกร้า\n\nBackend ที่ต้องเพิ่ม\n- Login\n- API สร้างข้อความ\n- Render video\n- Scheduler\n- Browser automation สำหรับโพสต์`; 
+      const blob = new Blob([txt], {type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'mali_autoclip_plan.txt'; a.click();
+    }
+
+    renderTemplates();
+    generateAll();
+  </script>
+</body>
+</html>
